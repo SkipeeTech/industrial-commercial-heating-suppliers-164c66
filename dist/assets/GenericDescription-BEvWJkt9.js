@@ -1,0 +1,1 @@
+import{j as r}from"./section-sliders-DFVMjGGM.js";function p({description:i,className:e=""}){const l=i.split(/\n{2,}/).map(n=>n.trim()).filter(Boolean);return l.length<=1?r.jsx("p",{className:e,children:i}):r.jsx("div",{className:e?`flex flex-col gap-4 ${e}`:"flex flex-col gap-4",children:l.map((n,t)=>r.jsx("p",{children:n},t))})}export{p as G};

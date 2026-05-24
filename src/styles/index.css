@@ -1,0 +1,195 @@
+@import './tailwind.css';
+@import './theme.css';
+
+/* Metric fallbacks: optional + size-adjust so first paint matches Roboto metrics when the variable font loads later. */
+@font-face {
+  font-family: "Roboto VF Metrics Fallback";
+  src: local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  /* ~Roboto vs Arial (latin); reduces line-box jump if optional font applies */
+  ascent-override: 92.77%;
+  descent-override: 24.51%;
+  line-gap-override: 0%;
+  size-adjust: 99.07%;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Skipee Latin Fallback";
+  src: local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+  font-display: optional;
+}
+
+/* Site fonts: registered in main via `prefetchSiteFontStyles` (FontFace, font-display: optional). */
+
+/* Scroll-triggered section entrances (imported / marketing sites) */
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal--from-right {
+  transform: translate3d(56px, 0, 0);
+}
+
+.scroll-reveal--from-left {
+  transform: translate3d(-56px, 0, 0);
+}
+
+.scroll-reveal--from-bottom {
+  transform: translate3d(0, 44px, 0);
+}
+
+.scroll-reveal--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Duda-style sticky contact rail */
+.sticky-contact-rail__btn {
+  opacity: 0;
+  transform: translate3d(100%, 0, 0);
+}
+
+.sticky-contact-rail__btn--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-contact-rail__btn {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Booking time-step: soft reveal after picking a date (TimeSlotStep) */
+@keyframes time-slot-step-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.time-slot-step-reveal {
+  animation: time-slot-step-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-slot-step-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes guided-flow-shake {
+  0% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-6px);
+  }
+  30% {
+    transform: translateX(5px);
+  }
+  45% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+  90% {
+    transform: translateX(1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.guided-flow-shake {
+  animation: guided-flow-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guided-flow-shake {
+    animation: none;
+  }
+}
+
+/* Guided flow: one-shot glow when Continue pressed with no selection — var(--accent) only.
+   Outer box-shadow only (no inset — inset on rounded rects often reads “square” at the corners).
+   Applied to the inner card surface so radius matches the visible fill. */
+@keyframes guided-flow-service-hint-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 0 transparent;
+  }
+  40% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+      0 0 22px 2px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+}
+
+.guided-flow-service-hint-pulse {
+  border-radius: 0.5rem;
+  /* Helps some engines composite the shadow with the same curve as rounded corners */
+  isolation: isolate;
+  animation: guided-flow-service-hint-glow 1.05s ease-in-out 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes guided-flow-service-hint-glow-reduced {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+    50% {
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+  }
+
+  .guided-flow-service-hint-pulse {
+    animation: guided-flow-service-hint-glow-reduced 0.45s ease-in-out 1 both;
+  }
+}
